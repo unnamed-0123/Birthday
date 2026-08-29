@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Blue Cake with Glowing Stars</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b132b; /* Deep Midnight Sky */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Glowing Stars Container */
+    .stars-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      top: var(--top);
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8), 0 0 16px 4px rgba(147, 197, 253, 0.6);
+      animation: twinkle var(--duration) ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.2;
+        transform: scale(0.8);
+        box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.3);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.4);
+        box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.9), 0 0 22px 6px rgba(147, 197, 253, 0.8);
+      }
+    }
+
+    /* Floating Background Text Particles */
+    .float-text {
+      position: absolute;
+      bottom: -40px;
+      left: var(--left);
+      font-size: var(--size);
+      color: rgba(224, 242, 254, 0.35);
+      font-style: italic;
+      white-space: nowrap;
+      animation: floatUp var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-5deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.6;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-105vh) rotate(15deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Fill-Up Animation Wrapper */
+    .cake-fill-wrapper {
+      padding-top: 60px;
+      clip-path: inset(100% 0 0 0);
+      animation: fillUp 4s ease-out forwards;
+    }
+
+    @keyframes fillUp {
+      0% {
+        clip-path: inset(100% 0 0 0);
+      }
+      100% {
+        clip-path: inset(0% 0 0 0);
+      }
+    }
+
+    /* Cake Structure & Blue Ombré Layers */
+    .cake {
+      width: 220px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .layer {
+      width: 100%;
+      height: 28px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .layer-bottom {
+      background: #1e3a8a; /* Deep Royal Navy */
+    }
+
+    .layer-middle {
+      background: #2563eb; /* Vibrant Cobalt Blue */
+    }
+
+    .layer-top {
+      background: #3b82f6; /* Bright Sky Blue */
+    }
+
+    /* Crisp White Frosting & Drips */
+    .icing {
+      position: absolute;
+      top: 0;
+      left: -4px;
+      width: 228px;
+      height: 22px;
+      background-color: lightblue;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+    }
+
+    .drips {
+      position: absolute;
+      top: 18px;
+      left: -4px;
+      width: 228px;
+      display: flex;
+      justify-content: space-around;
+      z-index: 2;
+    }
+
+    .drip {
+      background-color:lightblue;
+      border-radius: 0 0 10px 10px;
+    }
+    .drip:nth-child(1) { height: 20px; width: 18px; }
+    .drip:nth-child(2) { height: 35px; width: 22px; }
+    .drip:nth-child(3) { height: 15px; width: 16px; }
+    .drip:nth-child(4) { height: 30px; width: 20px; }
+    .drip:nth-child(5) { height: 18px; width: 18px; }
+
+    /* White Candle */
+    .candle {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 40px;
+      background: #ffffff;
+      border-radius: 3px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      z-index: 3;
+    }
+
+    /* Flame Ignition */
+    .fuego {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 18px;
+      background: #ffdb4d;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 12px #ff9900, 0 0 25px #ffcc00;
+      opacity: 0;
+      animation: ignite 0.4s 4s forwards, flicker 0.8s 4.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes ignite {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    @keyframes flicker {
+      0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateX(-50%) scale(1.15) rotate(2deg);
+        opacity: 1;
+        box-shadow: 0 0 18px #ff6600, 0 0 35px #ffcc00;
+      }
+    }
+
+    /* Plate */
+    .plate {
+      width: 250px;
+      height: 8px;
+      background-color: #334155;
+      border-radius: 10px;
+      margin: -2px auto 0 auto;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Main Floating Birthday Text */
+    .text {
+      margin-top: 35px;
+      color: #fde047; /* Soft Glowing Gold */
+      font-style: italic;
+      text-shadow: 0 0 12px rgba(253, 224, 71, 0.4);
+      opacity: 0;
+      animation: fadeInText 1s 4.2s forwards, floatBob 3s ease-in-out 5.2s infinite alternate;
+    }
+
+    .text p {
+      color: #93c5fd; /* Light Sky Blue */
+      margin-top: 6px;
+    }
+
+    @keyframes fadeInText {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatBob {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glowing Stars Background -->
+  <div class="stars-bg">
+    <div class="star" style="--top: 15%; --left: 12%; --size: 4px; --duration: 1.5s; --delay: 0s;"></div>
+    <div class="star" style="--top: 28%; --left: 80%; --size: 6px; --duration: 2.2s; --delay: 0.5s;"></div>
+    <div class="star" style="--top: 65%; --left: 18%; --size: 5px; --duration: 1.8s; --delay: 1.2s;"></div>
+    <div class="star" style="--top: 75%; --left: 85%; --size: 4px; --duration: 2s; --delay: 0.3s;"></div>
+    <div class="star" style="--top: 10%; --left: 60%; --size: 5px; --duration: 2.5s; --delay: 1.5s;"></div>
+    <div class="star" style="--top: 45%; --left: 8%; --size: 6px; --duration: 1.7s; --delay: 0.8s;"></div>
+    <div class="star" style="--top: 85%; --left: 45%; --size: 3px; --duration: 2.1s; --delay: 0.2s;"></div>
+    <div class="star" style="--top: 20%; --left: 35%; --size: 4px; --duration: 1.9s; --delay: 1.0s;"></div>
+  </div>
+
+  <!-- Background Floating "happy birthday" Text -->
+  <div class="floating-bg">
+    <span class="float-text" style="--left: 8%; --delay: 0s; --duration: 7s; --size: 1.2rem;">Happy Birthday!</span>
+    <span class="float-text" style="--left: 22%; --delay: 2s; --duration: 8s; --size: 0.9rem;">Happy Birthday!</span>
+    <span class="float-text" style="--left: 38%; --delay: 4.5s; --duration: 6.5s; --size: 1.3rem;">Happy Birthday!</span>
+    <span class="float-text" style="--left: 55%; --delay: 1s; --duration: 7.5s; --size: 1rem;">Happy Birthday!</span>
+    <span class="float-text" style="--left: 72%; --delay: 3s; --duration: 6s; --size: 1.4rem;">Happy Birthday!</span>
+    <span class="float-text" style="--left: 88%; --delay: 5s; --duration: 8.5s; --size: 1.1rem;">Happy Birthday!</span>
+  </div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <div class="cake-fill-wrapper">
+      <div class="cake">
+        <div class="candle">
+          <div class="fuego"></div>
+        </div>
+        <div class="icing"></div>
+        <div class="drips">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+        <div class="layer layer-top"></div>
+        <div class="layer layer-middle"></div>
+        <div class="layer layer-bottom"></div>
+      </div>
+      <div class="plate"></div>
+    </div>
+
+    <div class="text">
+      <h1>Happy Birthday!</h1>
+      <p>Moo!❤</p>
+    </div>
+  </div>
+
+</body>
+</html>
